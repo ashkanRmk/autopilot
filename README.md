@@ -1,5 +1,7 @@
 # Engineering Autopilot
 
+[Get started with Engineering Autopilot ↗](https://ashkanrmk.github.io/autopilot/)
+
 Describe the change once. Approve one implementation package. Get reviewed, verified commits on a local branch.
 
 Engineering Autopilot is a collection of agent skills with one entry point, `/autopilot`. It runs the whole engineering lifecycle (onboarding, routing, grilling, specification, tickets, test-driven implementation, review, repair, knowledge upkeep) by composing [Matt Pocock's engineering skills](https://github.com/mattpocock/skills), which ship inside it unchanged.

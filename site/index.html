@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engineering Autopilot | Claude Code &amp; Codex</title>
+  <meta name="description" content="Describe a change, approve a plan, and get reviewed commits on a local branch. Get started with Engineering Autopilot for Claude Code and Codex.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="plane.svg">
+  <script defer src="start.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><img src="plane.svg" alt="">Engineering Autopilot</a>
+  <nav>
+    <a href="#how">How it works</a>
+    <a href="#start">Get started</a>
+    <a href="https://github.com/ashkanRmk/autopilot">GitHub ↗</a>
+  </nav>
+</header>
+<main>
+  <div class="hero">
+    <h1>From request to<br><span>reviewed commits.</span></h1>
+    <p>Stop switching skills by hand. Engineering Autopilot coordinates planning, coding and review in Claude Code or Codex, with one approval before coding starts.</p>
+    <a class="cta" href="#start">Get started <span aria-hidden="true">↓</span></a>
+    <svg class="art" viewBox="0 0 1040 540" aria-hidden="true">
+      <path d="M220 467 C460 550 585 360 481 361 C392 363 364 504 521 480 Q612 469 706 347" fill="none" stroke="#1037ff" stroke-width="3" stroke-dasharray="10 9"/>
+      <path d="M645 85h28m-14-14v28M972 425h28m-14-14v28" stroke="#1040ff" stroke-width="2"/>
+      <image href="plane.svg" x="626" y="80" width="407" height="320"/>
+    </svg>
+  </div>
+  <section id="how">
+    <h2>How it works</h2>
+    <ol>
+      <li><h3>Describe</h3>Tell Autopilot what should change. It checks the code, tests and docs first, then asks you about decisions the repo can’t answer.</li>
+      <li><h3>Approve</h3>Review the scope, assumptions, risks and test plan together. Ask for changes or reply <code>approve</code> to start that revision.</li>
+      <li><h3>Verify</h3>Autopilot writes tests, implements the change and reviews its work. You get local commits and a report of what passed or remains open. You decide when to push or merge.</li>
+    </ol>
+  </section>
+  <section id="start">
+    <h2>Get started</h2>
+    <p>If you already use <code>mattpocock-skills</code>, uninstall it first to avoid duplicate skills.</p>
+    <div class="switch" role="group" aria-label="Choose your agent">
+      <button aria-pressed="true">Claude Code</button><button aria-pressed="false">Codex</button>
+    </div>
+    <p>Run both commands in your terminal.</p>
+    <div class="terminal">
+      <button class="copy" aria-live="polite">Copy</button>
+      <pre id="install">claude plugin marketplace add ashkanRmk/autopilot
+claude plugin install engineering-autopilot@engineering-autopilot</pre>
+    </div>
+    <p>Start a fresh agent session in your repository. Try a request like this one.</p>
+    <div class="terminal">
+      <button class="copy" aria-live="polite">Copy</button>
+      <pre><span id="command">/autopilot</span> Add a CSV export to the invoices page. Keep the visible columns and current filters.</pre>
+    </div>
+    <p>Check the proposed plan before replying <code>approve</code>. Use <code class="status">/autopilot status</code> to check progress or <code class="resume">/autopilot resume</code> to continue an interrupted run.</p>
+    <a class="docs" href="https://github.com/ashkanRmk/autopilot#quick-start">See an example approval plan ↗</a>
+  </section>
+</main>
+<footer>
+  <a href="https://github.com/ashkanRmk/autopilot/blob/main/LICENSE">MIT License</a>
+  <span>Independent project based on <a href="https://github.com/mattpocock/skills">Matt Pocock’s skills ↗</a></span>
+</footer>
+</body>
+</html>
