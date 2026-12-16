@@ -1,0 +1,5 @@
+interface:
+  display_name: "Autopilot"
+  short_description: "Request to approved plan to verified commits"
+policy:
+  allow_implicit_invocation: false

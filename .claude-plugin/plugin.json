@@ -1,24 +1,26 @@
 {
-  "name": "mattpocock-skills",
-  "version": "1.3.2",
-  "description": "Matt Pocock's agent skills for real engineering: grilling, spec/ticket flows, TDD, code review, domain modelling and more. Plug-and-play, not vibe coding.",
+  "name": "engineering-autopilot",
+  "version": "0.1.0",
+  "description": "Describe a change once, approve one implementation package, get reviewed and verified commits. An orchestration skill over Matt Pocock's engineering skills: grilling, spec and ticket flows, TDD, code review, domain modelling. Not affiliated with Matt Pocock.",
   "author": {
-    "name": "Matt Pocock",
-    "url": "https://www.aihero.dev"
+    "name": "Engineering Autopilot contributors",
+    "url": "https://github.com/ashkanRmk/autopilot"
   },
-  "homepage": "https://www.aihero.dev/s/skills-newsletter",
-  "repository": "https://github.com/mattpocock/skills",
+  "homepage": "https://github.com/ashkanRmk/autopilot",
+  "repository": "https://github.com/ashkanRmk/autopilot",
   "license": "MIT",
   "keywords": [
     "engineering",
     "skills",
+    "autopilot",
+    "orchestration",
     "tdd",
     "code-review",
     "grilling",
-    "domain-modeling",
-    "productivity"
+    "domain-modeling"
   ],
   "skills": [
+    "./skills/engineering/autopilot",
     "./skills/engineering/ask-matt",
     "./skills/engineering/diagnosing-bugs",
     "./skills/engineering/grill-with-docs",

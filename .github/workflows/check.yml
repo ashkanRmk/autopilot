@@ -26,3 +26,9 @@ jobs:
 
       - name: Check frontmatter
         run: npm run check-frontmatter
+
+      - name: Check autopilot composition
+        run: npm run check-autopilot
+
+      - name: Check plugin version sync
+        run: npm run check-plugin-version
