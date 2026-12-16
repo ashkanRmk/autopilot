@@ -1,35 +1,24 @@
 # Scope
 
-This repo is the set of skills I use every day. It is curated: ideas are welcome, and each one is judged against the bar below. Issues are for tracking changes to the skills. Questions and discussion go to [GitHub Discussions](https://github.com/mattpocock/skills/discussions).
+Engineering Autopilot is **one orchestration skill** over an unchanged copy of the upstream engineering skills. Its value is methodology and orchestration, not infrastructure.
 
-## The bar
+## In scope
 
-An idea or feedback issue stays open only if it clears **both** parts:
+- How `/autopilot` onboards a repository, routes a request, grills, prepares the package, gates on approval, executes, reviews, repairs, verifies, keeps project knowledge current, and resumes.
+- Its read-only helper scripts and the checks that keep its composition of upstream skills correct.
+- Installation of the whole collection from this repository.
+- Fixes for a real failure observed in a real run. A hypothetical improvement needs a session where its absence went wrong.
 
-1. **Observed failure.** It describes something that went wrong in a real session: what you ran, what the skill did, what you expected. A hypothetical improvement ("it would be better if...") does not clear this part.
-2. **Fits the philosophy.** It does not match anything in [`.out-of-scope/`](./.out-of-scope/) or a past rejection, and it is not a config option, a harness-specific branch, or a tweak to suit one person's workflow. Those belong in your own `CLAUDE.md` / `AGENTS.md`, or in a fork (skills.sh gives you an editable copy).
+## Out of scope
 
-Size is irrelevant: a one-word fix and a rewrite face the same bar. Reactions and +1 comments do not count towards it.
+- **Infrastructure**: a workflow engine or orchestration runtime, a backend service, a dashboard, a database or vector store, an MCP server, external services, anything paid.
+- **Host concerns**: model or provider selection and routing, reasoning effort, accounts, quotas, authentication, permissions, a custom coding harness. These belong to the host.
+- **New public skills.** Autopilot composes the existing ones. A behaviour that composes from them is an orchestration change, not a skill.
+- **Changes to upstream skills.** They go to [mattpocock/skills](https://github.com/mattpocock/skills), so this fork stays easy to sync. The exceptions are the small compatibility edits listed in [docs/autopilot/upstream-sync.md](docs/autopilot/upstream-sync.md).
+- **Removing the approval gate**, or making a run push, merge or publish without the user asking.
 
-## By bucket
-
-- **`engineering/`, `productivity/`, `in-progress/`**: the bar above.
-- **`misc/`**: frozen and unmaintained. Every issue is closed. See [`frozen-misc-skills.md`](./.out-of-scope/frozen-misc-skills.md).
-- **New skills**: proposals and contributions are closed. If the behaviour composes from existing skills, it does not get a new one. See [`new-skills.md`](./.out-of-scope/new-skills.md).
-
-## Already decided
-
-Each file in [`.out-of-scope/`](./.out-of-scope/) records one rejected concept and why. Read them before filing:
-
-- [`frozen-misc-skills.md`](./.out-of-scope/frozen-misc-skills.md)
-- [`harness-name-collisions.md`](./.out-of-scope/harness-name-collisions.md)
-- [`mainstream-issue-trackers-only.md`](./.out-of-scope/mainstream-issue-trackers-only.md)
-- [`native-question-tool.md`](./.out-of-scope/native-question-tool.md)
-- [`new-skills.md`](./.out-of-scope/new-skills.md)
-- [`question-limits.md`](./.out-of-scope/question-limits.md)
-- [`setup-skill-verify-mode.md`](./.out-of-scope/setup-skill-verify-mode.md)
-- [`subagent-recursion.md`](./.out-of-scope/subagent-recursion.md)
+The records in [`.out-of-scope/`](./.out-of-scope/) are upstream's decisions about its own skills, kept for context; they apply to those skills here too.
 
 ## Unclear issues
 
-An issue that can't be judged against the bar gets one round of questions and the `needs-info` label. With no reply from the reporter in 14 days, it is closed. Rejections close as "not planned".
+An issue that can't be judged against this page gets one round of questions and the `needs-info` label. With no reply in 14 days, it is closed.

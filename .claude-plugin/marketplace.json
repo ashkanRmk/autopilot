@@ -1,20 +1,21 @@
 {
-  "name": "mattpocock",
+  "name": "engineering-autopilot",
   "owner": {
-    "name": "Matt Pocock",
-    "url": "https://www.aihero.dev"
+    "name": "Engineering Autopilot contributors",
+    "url": "https://github.com/ashkanRmk/autopilot"
   },
-  "description": "Matt Pocock's skills for real engineering, as an installable Claude Code plugin.",
+  "description": "Engineering Autopilot: the autopilot orchestration skill plus the engineering skills it composes, as one installable plugin.",
   "plugins": [
     {
-      "name": "mattpocock-skills",
+      "name": "engineering-autopilot",
       "source": "./",
-      "version": "1.3.2",
-      "description": "Matt Pocock's agent skills for real engineering (grilling, spec/ticket flows, TDD, code review, domain modelling and more).",
+      "version": "0.1.0",
+      "description": "Request to approved package to verified commits, built on Matt Pocock's engineering skills (grilling, spec and ticket flows, TDD, code review, domain modelling).",
       "category": "engineering",
       "keywords": [
         "engineering",
         "skills",
+        "autopilot",
         "tdd",
         "code-review",
         "grilling"

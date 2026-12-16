@@ -39,6 +39,10 @@ Keep steps 1–3 in **one unbroken context window** (don't compact or clear unti
 
 The limit on this is the **[smart zone](https://www.aihero.dev/ai-coding-dictionary/smart-zone)**: the window (~150k tokens on state-of-the-art models) within which the model still reasons sharply. If a session approaches it before `/to-tickets`, don't push on degraded; `/compact` at the nearest phase boundary and carry on (see Phase boundaries).
 
+## Autopilot: the main flow, run for you
+
+**`/autopilot`** runs the main flow and its on-ramps end to end from one description of the work: it onboards the repo (setup included), picks a track (quick change, bug, feature, complex), grills with a proxy that answers from evidence and brings you only the real decisions, then stops at **one approval** of the whole package before it builds, reviews and commits on a local branch. Reach for it when you'd rather approve a package than drive each step; reach for the individual skills above when you want to steer each phase yourself. `/autopilot resume` picks up an interrupted run.
+
 ## On-ramps
 
 A starting situation that generates work, then merges onto the main flow.
@@ -94,4 +98,4 @@ Off the main flow entirely.
 
 ## Precondition
 
-**`/setup-matt-pocock-skills`**: run before your first engineering flow to configure the issue tracker, triage labels, and doc layout the other skills assume. Custom issue trackers also work.
+**`/setup-matt-pocock-skills`**: run before your first engineering flow to configure the issue tracker, triage labels, and doc layout the other skills assume. Custom issue trackers also work. `/autopilot` does this itself on its first run in a repo.

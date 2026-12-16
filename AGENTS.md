@@ -1,3 +1,5 @@
+This repo is **Engineering Autopilot**: the `autopilot` orchestration skill (`skills/engineering/autopilot/`) on top of the upstream [mattpocock/skills](https://github.com/mattpocock/skills) collection, which it composes and ships unchanged. The rules below are upstream's and still apply; the **Autopilot** section adds this project's own.
+
 Skills are organized into bucket folders under `skills/`:
 
 - `engineering/`: daily code work
@@ -25,6 +27,13 @@ To (re)link every skill outside `deprecated/` and `misc/` into the local harness
 No em-dashes anywhere in this repo's prose (`SKILL.md` files, docs, `README.md`, `CHANGELOG.md`, ADRs, changesets, code comments). Where a sentence reaches for one, rewrite it instead with a comma, colon, period, parentheses, or a conjunction, whichever the sentence actually wants; never do a blind character substitution.
 
 Every skill that dispatches a subagent says to start it with a fresh context window. Some harnesses (Codex, for one) fork the parent conversation by default, and a fork inherits the parent's context, which is what the subagent was meant to escape.
+
+## Autopilot
+
+- Keep upstream skills as upstream wrote them. A change to one belongs upstream; the only local edits are the ones listed in [docs/autopilot/upstream-sync.md](./docs/autopilot/upstream-sync.md), and any new one is added to that list with its reason.
+- `autopilot` calls model-invoked skills with the Skill tool and follows user-invoked ones by reading their `SKILL.md` ([ADR 0003](./.agents/adr/0003-autopilot-follows-user-invoked-skills-by-reference.md)). When it starts or stops using a skill, update `references/skill-adoption.md` and the `CALLED` / `FOLLOWED` lists in `scripts/check-autopilot.mjs` together.
+- Run `npm run check-autopilot` after touching the autopilot skill, the plugin manifest, or merging upstream.
+- `docs/engineering/autopilot.md` follows [.agents/writing-docs.md](./.agents/writing-docs.md) except that it is not published on aihero.dev: its links to this repo point at `https://github.com/ashkanRmk/autopilot/...`.
 
 ## Agent skills
 

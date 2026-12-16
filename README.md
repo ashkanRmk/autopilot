@@ -1,41 +1,38 @@
-<p>
-  <a href="https://www.aihero.dev/s/skills-newsletter">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skills-repo-dark_2x.png">
-      <source media="(prefers-color-scheme: light)" srcset="https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skill-repo-light_2x.png">
-      <img alt="Skills" src="https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skill-repo-light_2x.png" width="369">
-    </picture>
-  </a>
-</p>
+# Engineering Autopilot
 
-# Skills For Real Engineers
+Describe the change once. Approve one implementation package. Get reviewed, verified commits on a local branch.
 
-[![skills.sh](https://skills.sh/b/mattpocock/skills)](https://skills.sh/mattpocock/skills)
+Engineering Autopilot is a collection of agent skills with one entry point, `/autopilot`. It runs the whole engineering lifecycle (onboarding, routing, grilling, specification, tickets, test-driven implementation, review, repair, knowledge upkeep) by composing [Matt Pocock's engineering skills](https://github.com/mattpocock/skills), which ship inside it unchanged.
 
-My agent skills that I use every day to do real engineering - not vibe coding.
+> Engineering Autopilot is an independent project derived from [mattpocock/skills](https://github.com/mattpocock/skills) under its MIT license. It is not maintained, endorsed or affiliated with Matt Pocock.
 
-Developing real applications is hard. Approaches like GSD, BMAD, and Spec-Kit try to help by owning the process. But while doing so, they take away your control and make bugs in the process hard to resolve.
+## Why it exists
 
-These skills are designed to be small, easy to adapt, and composable. They work with any model. They're based on decades of engineering experience. Hack around with them. Make them your own. Enjoy.
+The upstream skills are small, composable and rigorous: grill the idea, write a spec, cut tracer-bullet tickets, build them red-green, review on two axes. They leave **you** as the orchestrator. You remember which skill comes next, answer every question in every grilling round (including the ones the code already answers), and drive each step by hand.
 
-If you want to keep up with changes to these skills, and any new ones I create, you can join ~60,000 other devs on my newsletter:
+Autopilot keeps the methodology and automates the orchestration:
 
-[Sign Up To The Newsletter](https://www.aihero.dev/s/skills-newsletter)
+- **It answers what the repository can answer.** A Technical Decision Proxy settles technical questions from code, tests, docs and primary sources, with evidence. You get only the questions that change product behaviour, architecture, security, scope or cost.
+- **It picks the shortest reliable path.** A one-line fix does not get a spec and a ticket graph; a migration does not get a one-paragraph plan.
+- **It asks for one approval.** Every spec, ticket, decision, assumption, test seam and risk lands in one package. Nothing is implemented until you approve that exact revision.
+- **It leaves the repo easier to work in.** Glossary terms, ADRs and a short project-context file are created and kept current, from verified changes only.
 
-## Installation (30-second setup)
+It adds no runtime, server, database or model routing. It is Markdown instructions plus two read-only shell helpers, and it uses whatever your agent harness already provides: subagents, background work, git worktrees.
 
-A plugin updates itself. [skills.sh](https://skills.sh/mattpocock/skills) copies editable files into your project, and you update them by hand. Pick one per agent, because installing both gives you every skill twice.
+## Install
 
-### 1. Get the skills
+Pick **one** route per agent. If you already have `mattpocock-skills` installed, uninstall it first, or you get every shared skill twice.
 
-<details>
+<details open>
 <summary><strong>Claude Code</strong></summary>
 
 ```bash
-claude plugin install mattpocock-skills@claude-plugins-official
+claude plugin marketplace add ashkanRmk/autopilot
+claude plugin install engineering-autopilot@engineering-autopilot
 ```
 
-Updates itself by default.
+Update: `claude plugin marketplace update engineering-autopilot`, then `claude plugin update engineering-autopilot@engineering-autopilot`.
+Uninstall: `claude plugin uninstall engineering-autopilot@engineering-autopilot`, then `claude plugin marketplace remove engineering-autopilot`.
 
 </details>
 
@@ -43,224 +40,203 @@ Updates itself by default.
 <summary><strong>Codex</strong></summary>
 
 ```bash
-codex plugin marketplace add mattpocock/skills
-codex plugin add mattpocock-skills@mattpocock
+codex plugin marketplace add ashkanRmk/autopilot
+codex plugin add engineering-autopilot@engineering-autopilot
 ```
 
-Updates itself at startup.
+Update: `codex plugin marketplace upgrade engineering-autopilot`.
+Uninstall: `codex plugin remove engineering-autopilot@engineering-autopilot`, then `codex plugin marketplace remove engineering-autopilot`.
 
 </details>
 
 <details>
-<summary><strong>GitHub Copilot</strong> (CLI and VS Code)</summary>
+<summary><strong>Other agents</strong> (skills.sh, manual updates, not yet tested by this project)</summary>
 
 ```bash
-copilot plugin marketplace add mattpocock/skills
-copilot plugin install mattpocock-skills@mattpocock
+npx skills@latest add ashkanRmk/autopilot -a <agent>
 ```
 
-Then, once, add to `~/.copilot/settings.json`:
-
-```json
-{
-  "extraKnownMarketplaces": {
-    "mattpocock": { "source": { "source": "github", "repo": "mattpocock/skills" }, "autoUpdate": true }
-  }
-}
-```
-
-In VS Code, run **Chat: Install Plugin From Source** and enter `https://github.com/mattpocock/skills`. It updates daily.
+Select every skill under `engineering/` and `productivity/`: `autopilot` reads its sibling skills and stops with a clear message if one is missing. Update with `npx skills@latest update`.
 
 </details>
 
-<details>
-<summary><strong>Gemini CLI</strong> (manual updates)</summary>
+The plugin ships the `autopilot` skill and the 27 upstream engineering and productivity skills it composes, nothing from upstream's `misc/` or `in-progress/`. No per-repository setup: Autopilot onboards each repository on its first run.
 
-```bash
-gemini skills install https://github.com/mattpocock/skills.git --path skills/engineering
-gemini skills install https://github.com/mattpocock/skills.git --path skills/productivity
+## Quick start
+
+In any repository, in your agent:
+
+```text
+/autopilot Users can export their invoices as CSV from the billing page. Same columns as the table, respects the current filters.
 ```
 
-Re-run both commands to update.
+Autopilot scans the repo, configures it if needed, routes the request, investigates and grills, then stops with a package like this:
 
-</details>
+```text
+Ready for approval: invoice CSV export (revision 1)
+Recommendation: approve
+Track: Feature, because it crosses the billing API and the billing page, no new architecture
+Scope: in: CSV of the filtered invoice table / out: Excel, scheduled exports
+Acceptance criteria: AC-1 ... AC-4
+Settled from evidence: filters live in InvoiceQuery (src/billing/query.ts:12) ...
+Assumptions to ratify: UTF-8 with BOM for Excel compatibility (reversible: one flag)
+Tasks: 01 export endpoint, 02 page button (blocked by 01)
+Baseline: npm test 214 passed; npm run typecheck clean
+Execution plan: branch autopilot/invoice-csv-export, sequential, artifacts local
+Package: .scratch/invoice-csv-export/
 
-<details>
-<summary><strong>Any other agent, or editable files</strong> (manual updates)</summary>
-
-```bash
-npx skills@latest add mattpocock/skills -a <agent>  # cursor, opencode, devin, windsurf, amp, pi; omit -a to choose
+Reply approve to execute revision 1, or tell me what to change.
 ```
 
-When the installer asks which skills to take, include `setup-matt-pocock-skills`. To update, run `npx skills@latest update`, and re-run `add` to pick up new skills.
+Reply `approve`. Autopilot implements test-first, reviews, repairs, verifies against the baseline, updates the glossary and project context, commits on `autopilot/invoice-csv-export`, and reports. It never pushes or merges for you.
 
-To install one skill exactly as it was at a commit, pin the installer and use the full SHA:
+Other forms: `/autopilot resume` continues an interrupted run; `/autopilot status` summarises active runs. With the Claude Code plugin you can also type `/engineering-autopilot:autopilot`.
 
-```bash
-npx skills@1.10.1 add https://github.com/mattpocock/skills/tree/<full-sha>/skills/engineering/domain-modeling --copy
+## The lifecycle
+
+```mermaid
+flowchart TD
+    A["/autopilot + request"] --> P0["0. Onboard repository<br/>scan, configure, project knowledge"]
+    P0 --> P1["1. Route<br/>Quick, Bug, Feature or Complex"]
+    P1 --> P2["2. Autonomous grilling<br/>Grill + Technical Decision Proxy"]
+    P2 -->|material decisions| H["You decide<br/>one batched round"]
+    H --> P2
+    P2 --> P3["3. Prepare package<br/>plan or spec + tickets, baseline, digest"]
+    P3 --> G{"Approval gate<br/>you approve revision N"}
+    G -->|changes requested| P3
+    G -->|approve| P4["4. Execute<br/>tdd, implement / implement-spec, worktrees"]
+    P4 --> R["Review: code-review<br/>Repair: at most 2 attempts, then escalate"]
+    R --> P5["5. Verify against baseline<br/>sync glossary, ADRs, project context"]
+    P5 --> P6["6. Deliver<br/>report, local commits, branch ready"]
+    R -.->|unresolvable| B["Blocked report<br/>branch and worktrees kept"]
 ```
 
-`skills-lock.json` records the commit it came from.
+Each phase loads only its own instructions, so a Quick run never reads the parallel-execution rules.
 
-</details>
+### Adaptive workflow selection
 
-### 2. Run `/setup-matt-pocock-skills`
+| Track | For | Path |
+| --- | --- | --- |
+| **Quick** | Small, clear, low-risk changes | Focused look, one-page plan, approval, test-first change, one review pass |
+| **Bug** | Broken behaviour with an unknown cause | `diagnosing-bugs` builds a red feedback loop and ranks hypotheses in a disposable worktree before approval; the fix and regression test come after |
+| **Feature** | New behaviour in one or a few modules | Grilling, spec, tracer-bullet tickets, approval, `tdd`, `code-review` |
+| **Complex** | Architecture changes, migrations, greenfield, high uncertainty | Adds research, module design, prototypes when justified, a dependency graph, QA scenarios and parallel implementation |
 
-In your agent, run it once per repo. It will:
+The track can be upgraded when evidence shows more risk, and simplified before approval when it shows less.
 
-- Ask you which issue tracker you want to use (GitHub, GitLab, local files, or anything else you describe)
-- Ask you what labels you apply to tickets when you triage them (`/triage` uses labels)
-- Ask you where you want to save any docs we create
+### Autonomous grilling
 
-### 3. Bam - you're ready to go.
+Grilling still asks every question. What changes is who answers first. A fresh-context **Technical Decision Proxy** investigates each round and classes every answer:
 
-## Why These Skills Exist
+| Class | Example | Who settles it |
+| --- | --- | --- |
+| Evidence-based | "Invoices are soft-deleted (`src/billing/repo.ts:88`)" | The proxy, citing the evidence |
+| Established default | "Follow the existing `*.route.ts` handler pattern" | The proxy, citing the convention |
+| Reversible assumption | "UTF-8 with BOM" | Proposed; you ratify it at approval |
+| Human decision required | "Should exports include voided invoices?" | You, in one batched round with a recommendation |
 
-I built these skills as a way to fix common failure modes I see with Claude Code, Codex, and other coding agents.
+The proxy never answers as you, never invents business rules, and treats conflicting sources as your decision. Rounds are bounded: one investigation round, one challenge round, three at most.
 
-### #1: The Agent Didn't Do What I Want
+### The approval gate
 
-> "No-one knows exactly what they want"
->
-> David Thomas & Andrew Hunt, [The Pragmatic Programmer](https://www.amazon.co.uk/Pragmatic-Programmer-Anniversary-Journey-Mastery/dp/B0833F1T3V)
+Before approval Autopilot only reads, configures the repo's skill docs, writes preparation documents under `.scratch/<run>/`, runs baseline checks, and runs disposable experiments outside your working tree. The package is hashed; approval binds to that revision and digest, and execution re-checks it. Invoking `/autopilot` is not approval.
 
-**The Problem**. The most common failure mode in software development is misalignment. You think the dev knows what you want. Then you see what they've built - and you realize it didn't understand you at all.
+After approval it does not ask about routine choices. It pauses only for a material product, architecture, security, scope or irreversible decision the package did not cover.
 
-This is just the same in the AI age. There is a communication gap between you and the agent. The fix for this is a **grilling session** - getting the agent to ask you detailed questions about what you're building.
+### Onboarding and project knowledge
 
-**The Fix** is to use:
+On its first run in a repository, Autopilot follows the upstream `setup-matt-pocock-skills` procedure without the questions: it infers the issue tracker (local Markdown when nothing reachable is configured), keeps existing config and user-written instructions, and repairs only what is missing. It writes:
 
-- [`/grill-me`](./skills/productivity/grill-me/SKILL.md) - for non-code uses
-- [`/grill-with-docs`](./skills/engineering/grill-with-docs/SKILL.md) - same as [`/grill-me`](./skills/productivity/grill-me/SKILL.md), but adds more goodies (see below)
+| File | What |
+| --- | --- |
+| `AGENTS.md` or `CLAUDE.md` | One `## Agent skills` block (the existing file; `AGENTS.md` only when neither exists) |
+| `docs/agents/issue-tracker.md`, `domain.md` | Upstream's per-repo skill config |
+| `docs/agents/project-context.md` | Purpose, stack, architecture, commands, limitations; every claim cites a path; stamped with the commit it was verified at |
+| `GLOSSARY.md` | Domain terms with evidence in the code, extended in place |
 
-These are my most popular skills. They help you align with the agent before you get started, and think deeply about the change you're making. Use them _every_ time you want to make a change.
+Later runs reuse this and refresh only the sections whose evidence changed since the stamped commit. Run artifacts live in `.scratch/<run>/`: the plan or spec, tickets, the decision ledger and a `state.md` used for resume.
 
-### #2: The Agent Is Way Too Verbose
+### Parallel implementation
 
-> With a ubiquitous language, conversations among developers and expressions of the code are all derived from the same domain model.
->
-> Eric Evans, [Domain-Driven-Design](https://www.amazon.co.uk/Domain-Driven-Design-Tackling-Complexity-Software/dp/0321125215)
+For a ticket graph, Autopilot follows upstream `implement-spec`: implementer subagents in their own git worktrees across the ready frontier, one integration branch, one merger at a time. It adds a default cap of two concurrent workers, serialises tickets that own the same files, lands shared contracts first, re-runs every ticket's tests itself instead of trusting reports, and isolates ports and test databases where tests need them. Without subagents or worktrees it runs the same graph sequentially.
 
-**The Problem**: At the start of a project, devs and the people they're building the software for (the domain experts) are usually speaking different languages.
+## Examples
 
-I felt the same tension with my agents. Agents are usually dropped into a project and asked to figure out the jargon as they go. So they use 20 words where 1 will do.
+| Situation | You type | What Autopilot does |
+| --- | --- | --- |
+| Small change | `/autopilot Rename the "Save" button on the profile form to "Save changes"` | Quick: one-page plan, approval, test, change, self-review disclosed as such |
+| Bug | `/autopilot Checkout totals are off by one cent for some EUR carts` | Bug: red feedback loop in a disposable worktree, ranked hypotheses, then the fix behind a regression test |
+| Feature | `/autopilot Add CSV export to the invoices page` | Feature: grilling with the proxy, spec, tickets, `tdd`, `code-review` |
+| Greenfield | `/autopilot A CLI that syncs Markdown notes to a static site` in an empty repo | Records your stated requirements, asks you to choose the stack (with a recommendation), scaffolds nothing until approval |
+| Legacy code | `/autopilot Add VAT to the legacy invoice generator` | Records debt and missing tests as context, plans characterization tests first, preserves existing behaviour |
+| Migration | `/autopilot Move session storage from Redis to Postgres` | Complex: research, ADR candidates, expand-contract tickets, parallel workers where the graph allows |
+| Interrupted work | `/autopilot resume` | Reconciles `state.md` with git, treats interrupted workers as unfinished, re-runs merged tickets' tests, continues |
 
-**The Fix** for this is a shared language. It's a document that helps agents decode the jargon used in the project.
+## Compatibility and limitations
 
-<details>
-<summary>
-Example
-</summary>
+| Capability | Used for | Without it |
+| --- | --- | --- |
+| Skill invocation (Skill tool) | Calling model-invoked skills such as `tdd`, `code-review` | Required |
+| Subagents with fresh context | Independent proxy, reviewers, implementers | Same work in one session; Autopilot says independence was lost |
+| Background subagents | Parallel implementers | Tickets run one after another |
+| Git worktrees | Isolated implementers; working beside uncommitted changes | Sequential work on one branch |
+| `bash`, `git` | The scan, package digest, all version control | Required |
 
-Here's an example [glossary](https://github.com/mattpocock/course-video-manager/blob/076a5a7a182db0fe1e62971dd7a68bcadf010f1c/CONTEXT.md) (still named `CONTEXT.md` at that pinned commit, from before the skills renamed the convention), from my `course-video-manager` repo. Which one is easier to read?
+Tested so far: plugin install and skill discovery on Claude Code and Codex from a local marketplace, the helper scripts on disposable repositories, and real Claude Code runs. [docs/autopilot/validation.md](docs/autopilot/validation.md) lists exactly what was run and what was not.
 
-- **BEFORE**: "There's a problem when a lesson inside a section of a course is made 'real' (i.e. given a spot in the file system)"
-- **AFTER**: "There's a problem with the materialization cascade"
+Known limitations:
 
-This concision pays off session after session.
+- **The rules are instructions, not enforcement.** The approval gate, git safety and repair bounds are followed by the model; the host's permission system is the only hard control. Keep your harness's permission prompts on for anything you would not want run unattended.
+- **User-invoked upstream skills are followed, not invoked.** Harnesses do not let one skill invoke a user-invoked skill, so Autopilot reads and follows `to-spec`, `to-tickets`, `implement`, `implement-spec`, `setup-matt-pocock-skills` and `wayfinder` by reference. See [ADR 0003](.agents/adr/0003-autopilot-follows-user-invoked-skills-by-reference.md).
+- **Remote work is opt-in.** Specs and tickets stay local even when the repo uses GitHub or GitLab issues, until you authorise publishing.
+- Worktrees do not copy ignored files (dependencies, `.env`); tests that need them run where they exist, or are reported as a verification limit.
 
-</details>
+## Included skills
 
-This is built into [`/grill-with-docs`](./skills/engineering/grill-with-docs/SKILL.md). It's a grilling session, but that helps you build a shared language with the AI, and document hard-to-explain decisions in ADR's.
+Every upstream skill remains usable on its own, exactly as upstream documents it.
 
-It's hard to explain how powerful this is. It might be the single coolest technique in this repo. Try it, and see.
+**User-invoked** (you type them)
 
-> [!TIP]
-> A shared language has many other benefits than reducing verbosity:
->
-> - **Variables, functions and files are named consistently**, using the shared language
-> - As a result, the **codebase is easier to navigate** for the agent
-> - The agent also **spends fewer tokens on thinking**, because it has access to a more concise language
-
-### #3: The Code Doesn't Work
-
-> "Always take small, deliberate steps. The rate of feedback is your speed limit. Never take on a task that’s too big."
->
-> David Thomas & Andrew Hunt, [The Pragmatic Programmer](https://www.amazon.co.uk/Pragmatic-Programmer-Anniversary-Journey-Mastery/dp/B0833F1T3V)
-
-**The Problem**: Let's say that you and the agent are aligned on what to build. What happens when the agent _still_ produces crap?
-
-It's time to look at your feedback loops. Without feedback on how the code it produces actually runs, the agent will be flying blind.
-
-**The Fix**: You need the usual tranche of feedback loops: static types, browser access, and automated tests.
-
-For automated tests, a red-green-refactor loop is critical. This is where the agent writes a failing test first, then fixes the test. This helps give the agent a consistent level of feedback that results in far better code.
-
-I've built a **[`/tdd`](./skills/engineering/tdd/SKILL.md) skill** you can slot into any project. It encourages red-green-refactor and gives the agent plenty of guidance on what makes good and bad tests.
-
-For debugging, I've also built a **[`/diagnosing-bugs`](./skills/engineering/diagnosing-bugs/SKILL.md)** skill that wraps best debugging practices into a disciplined loop, gated phase by phase.
-
-### #4: We Built A Ball Of Mud
-
-> "Invest in the design of the system _every day_."
->
-> Kent Beck, [Extreme Programming Explained](https://www.amazon.co.uk/Extreme-Programming-Explained-Embrace-Change/dp/0321278658)
-
-> "The best modules are deep. They allow a lot of functionality to be accessed through a simple interface."
->
-> John Ousterhout, [A Philosophy Of Software Design](https://www.amazon.co.uk/Philosophy-Software-Design-2nd/dp/173210221X)
-
-**The Problem**: Most apps built with agents are complex and hard to change. Because agents can radically speed up coding, they also accelerate software entropy. Codebases get more complex at an unprecedented rate.
-
-**The Fix** for this is a radical new approach to AI-powered development: caring about the design of the code.
-
-This is built in to every layer of these skills:
-
-- [`/to-spec`](./skills/engineering/to-spec/SKILL.md) quizzes you about which modules you're touching before creating a spec
-
-And crucially, [`/improve-codebase-architecture`](./skills/engineering/improve-codebase-architecture/SKILL.md) surveys a codebase for deepening opportunities and hands you the candidates. I recommend running it on your codebase once every few days. It is a survey, not a rescue: on a genuinely old codebase it will find real candidates, but it won't untangle the mud for you.
-
-### Summary
-
-Software engineering fundamentals matter more than ever. These skills are my best effort at condensing these fundamentals into repeatable practices, to help you ship the best apps of your career. Enjoy.
-
-## Reference
-
-These split on one axis: who can invoke them. **User-invoked** skills are reachable only when you type them (e.g. `/grill-me`); their job is to orchestrate. **Model-invoked** skills can be invoked by you _or_ reached for automatically by the agent when the task fits; they hold the reusable discipline. A user-invoked skill may invoke model-invoked skills, but never another user-invoked one.
-
-### Engineering
-
-Skills I use daily for code work.
-
-**User-invoked**
-
-- **[ask-matt](./skills/engineering/ask-matt/SKILL.md)**: Ask which skill or flow fits your situation. A router over the user-invoked skills in this repo.
-- **[grill-with-docs](./skills/engineering/grill-with-docs/SKILL.md)**: Grilling session that also builds your project's domain model, sharpening terminology and updating `GLOSSARY.md` and ADRs inline.
+- **[autopilot](./skills/engineering/autopilot/SKILL.md)**: Describe a change once, approve one package, get verified commits. Runs the skills below end to end.
+- **[ask-matt](./skills/engineering/ask-matt/SKILL.md)**: Ask which skill or flow fits your situation.
+- **[grill-with-docs](./skills/engineering/grill-with-docs/SKILL.md)**: Grilling session that also updates `GLOSSARY.md` and ADRs inline.
 - **[triage](./skills/engineering/triage/SKILL.md)**: Move issues through a state machine of triage roles.
-- **[improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
-- **[setup-matt-pocock-skills](./skills/engineering/setup-matt-pocock-skills/SKILL.md)**: Configure this repo for the engineering skills (issue tracker, triage labels, domain doc layout). Run once per repo before using the other engineering skills.
-- **[to-spec](./skills/engineering/to-spec/SKILL.md)**: Turn the current conversation into a spec and publish it to the issue tracker. No interview, just synthesizes what you've already discussed.
-- **[to-tickets](./skills/engineering/to-tickets/SKILL.md)**: Break any plan, spec, or conversation into a set of tracer-bullet tickets, each declaring its blocking edges, written as text in a local file, or as native blocking links on a real tracker.
-- **[implement](./skills/engineering/implement/SKILL.md)**: Build the work described by a spec or set of tickets, driving `/tdd` at pre-agreed seams and closing out with `/code-review` before committing.
-- **[implement-spec](./skills/engineering/implement-spec/SKILL.md)**: Implement a whole spec on one integration branch. Works the tickets as a task graph, running implementer subagents across the ready frontier for maximum concurrency, then closes out with `/code-review`.
-- **[wayfinder](./skills/engineering/wayfinder/SKILL.md)**: Plan a huge chunk of work, more than one agent session can hold, as a shared map of decision tickets on the issue tracker, and resolve them one at a time until the way to the destination is clear.
-- **[retro](./skills/engineering/retro/SKILL.md)**: Suggest improvements to the coding agent's environment (navigation, automated checks, coding standards, steering files, tooling) after a session, most severe first.
+- **[improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md)**: Find deepening opportunities and grill through the one you pick.
+- **[setup-matt-pocock-skills](./skills/engineering/setup-matt-pocock-skills/SKILL.md)**: Configure a repo's issue tracker, triage labels and domain doc layout, interactively.
+- **[to-spec](./skills/engineering/to-spec/SKILL.md)**: Turn the conversation into a spec on the issue tracker.
+- **[to-tickets](./skills/engineering/to-tickets/SKILL.md)**: Break a plan or spec into tracer-bullet tickets with blocking edges.
+- **[implement](./skills/engineering/implement/SKILL.md)**: Build a spec or ticket with `tdd`, then `code-review`.
+- **[implement-spec](./skills/engineering/implement-spec/SKILL.md)**: Build a whole spec on one integration branch with parallel implementer subagents.
+- **[wayfinder](./skills/engineering/wayfinder/SKILL.md)**: Chart and resolve a map of decision tickets for work too big for one session.
+- **[retro](./skills/engineering/retro/SKILL.md)**: Suggest improvements to the agent's environment after a session.
+- **[grill-me](./skills/productivity/grill-me/SKILL.md)**: A relentless interview to sharpen a plan, with no repo.
+- **[handoff](./skills/productivity/handoff/SKILL.md)**: Compact the conversation into a handoff document.
+- **[teach](./skills/productivity/teach/SKILL.md)**: Learn a concept over several sessions.
+- **[to-questionnaire](./skills/productivity/to-questionnaire/SKILL.md)**: Turn a decision you can't answer into a questionnaire for someone who can.
+- **[wait-what](./skills/productivity/wait-what/SKILL.md)**: Re-pitch a message that didn't land.
 
-**Model-invoked**
+**Model-invoked** (the agent can reach for them)
 
-- **[prototype](./skills/engineering/prototype/SKILL.md)**: Build a throwaway prototype to answer a design question, either a single shareable HTML file for state/logic questions, or several radically different UI variations toggleable from one route.
-- **[diagnosing-bugs](./skills/engineering/diagnosing-bugs/SKILL.md)**: Disciplined diagnosis loop for hard bugs and performance regressions: build a feedback loop that goes red on this bug → minimise → hypothesise → instrument → fix → regression-test.
-- **[research](./skills/engineering/research/SKILL.md)**: Investigate a question against high-trust primary sources and capture the findings as a cited Markdown file in the repo, run as a background agent.
-- **[tdd](./skills/engineering/tdd/SKILL.md)**: Test-driven development with a red-green-refactor loop. Builds features or fixes bugs one vertical slice at a time.
-- **[domain-modeling](./skills/engineering/domain-modeling/SKILL.md)**: Actively build and sharpen a project's domain model: challenge terms against the glossary, stress-test with edge-case scenarios, and update `GLOSSARY.md` and ADRs inline.
-- **[codebase-design](./skills/engineering/codebase-design/SKILL.md)**: Shared discipline and vocabulary for designing deep modules: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface.
-- **[code-review](./skills/engineering/code-review/SKILL.md)**: Two-axis review of the diff since a fixed point: **Standards** (does it follow the repo's coding standards, plus a Fowler smell baseline?) and **Spec** (does it faithfully implement the originating issue/spec?), run as parallel sub-agents so neither pollutes the other.
-- **[pr](./skills/engineering/pr/SKILL.md)**: The shape a pull request body should take: a summary as the smallest visual that makes the change clear, before/after evidence that it works, and a merge-danger call (one-way or two-way door, plus blast radius).
-- **[wizard](./skills/engineering/wizard/SKILL.md)**: Generate an interactive bash wizard that walks a human through steps only they can perform: provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover.
+- **[tdd](./skills/engineering/tdd/SKILL.md)**: Red-green-refactor, one vertical slice at a time.
+- **[diagnosing-bugs](./skills/engineering/diagnosing-bugs/SKILL.md)**: Feedback loop, reproduce, hypothesise, instrument, fix, regression-test.
+- **[code-review](./skills/engineering/code-review/SKILL.md)**: Standards and Spec review of a diff, in parallel subagents.
+- **[domain-modeling](./skills/engineering/domain-modeling/SKILL.md)**: Sharpen the domain language; maintain `GLOSSARY.md` and ADRs.
+- **[codebase-design](./skills/engineering/codebase-design/SKILL.md)**: Deep-module vocabulary: interfaces, seams, depth.
+- **[research](./skills/engineering/research/SKILL.md)**: Primary-source research into a cited Markdown file.
+- **[prototype](./skills/engineering/prototype/SKILL.md)**: Throwaway code that answers one design question.
+- **[pr](./skills/engineering/pr/SKILL.md)**: The shape of a pull request body.
+- **[wizard](./skills/engineering/wizard/SKILL.md)**: A bash wizard for steps only a human can do.
+- **[grilling](./skills/productivity/grilling/SKILL.md)**: The interview primitive behind every grilling skill.
+- **[writing-for-agents](./skills/productivity/writing-for-agents/SKILL.md)**: Writing skills and agent instruction files.
 
-### Productivity
+## Documentation
 
-General workflow tools, not code-specific.
+- [Architecture](docs/autopilot/architecture.md): how Autopilot composes the skills, its files, and its boundaries
+- [Skill page](docs/engineering/autopilot.md): when to reach for `/autopilot` and common questions
+- [Validation](docs/autopilot/validation.md): what was tested, how, and what was not
+- [Upstream sync](docs/autopilot/upstream-sync.md): taking in upstream changes, and every intentional divergence
+- [Contributing](CONTRIBUTING.md) and [scope](SCOPE.md)
 
-**User-invoked**
+## Attribution and license
 
-- **[grill-me](./skills/productivity/grill-me/SKILL.md)**: Get relentlessly interviewed about a plan or design until every branch of the design tree is resolved.
-- **[handoff](./skills/productivity/handoff/SKILL.md)**: Compact the current conversation into a handoff document so another agent can continue the work.
-- **[teach](./skills/productivity/teach/SKILL.md)**: Teach the user a new skill or concept over multiple sessions, using the current directory as a stateful teaching workspace.
-- **[to-questionnaire](./skills/productivity/to-questionnaire/SKILL.md)**: Turn a decision you can't answer alone into a Markdown questionnaire for the one person who can, filled in async, or together over a meeting. It grills you about the send (who it's for, what you need back), not the subject.
-- **[wait-what](./skills/productivity/wait-what/SKILL.md)**: Fire this the moment a message doesn't land. The agent re-pitches it with the context you're missing, in plain English, using your `GLOSSARY.md` vocabulary.
-
-**Model-invoked**
-
-- **[grilling](./skills/productivity/grilling/SKILL.md)**: Interview the user relentlessly about a plan, decision, or idea until every branch of the design tree is resolved. The reusable interview primitive behind `grill-me`, `grill-with-docs`, `triage`, `wayfinder` and `improve-codebase-architecture`.
-- **[writing-for-agents](./skills/productivity/writing-for-agents/SKILL.md)**: Writing documents for agents: skills, AGENTS.md/CLAUDE.md, and any doc an agent reaches by a pointer.
+The engineering methodology and 27 of the 28 shipped skills are the work of Matt Pocock and the contributors to [mattpocock/skills](https://github.com/mattpocock/skills), used under the MIT license; their copyright notice is kept in [LICENSE](LICENSE). The `pr` skill credits its own origin in [CREDITS.md](skills/engineering/pr/CREDITS.md). Engineering Autopilot adds the `autopilot` skill, its checks and these docs, under the same [MIT license](LICENSE).
