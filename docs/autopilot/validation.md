@@ -26,7 +26,8 @@ Run on 2026-12-16 with Claude Code (headless `claude -p --plugin-dir .`), Codex 
 | Claude Code uninstall | `plugin uninstall`, `marketplace remove` | Clean; nothing left listed |
 | Codex install and uninstall | Same, isolated `CODEX_HOME` | Installed `0.1.0`, `autopilot` in the cache; removed cleanly |
 | Discovery in a session | `/engineering-autopilot:autopilot` in headless Claude Code with `--plugin-dir` | Skill loaded and ran (host runs below) |
-| Install from GitHub (`ashkanRmk/autopilot`) | | **Not run**: the changes are not pushed yet |
+| Claude Code install from GitHub | `claude plugin marketplace add ashkanRmk/autopilot`, `plugin install engineering-autopilot@engineering-autopilot`, isolated `CLAUDE_CONFIG_DIR`, at commit `1f5939b` | Marketplace added and plugin installed; `skills/engineering/autopilot/SKILL.md` present in the installed copy; uninstalled cleanly |
+| Codex install from GitHub | | **Not run** |
 | skills.sh, Gemini CLI, Copilot | | **Not run** |
 
 ## Scripts on disposable repositories
